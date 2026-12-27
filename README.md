@@ -9,7 +9,9 @@ glioma, meningioma, no tumor, and pituitary tumor categories.
 ## Requirements
 
 - Node.js and npm
-- Python 3.10 (the backend dependencies are pinned for this runtime)
+- Python 3.10.12 for the configured Render deployment
+- Python 3.14 dependencies are defined, but model loading and inference are
+  not yet validated on Python 3.14
 - Git LFS for downloading the model file from a fresh clone
 
 ## Run locally
@@ -26,9 +28,10 @@ python -m pip install -r requirements.txt
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The backend loads `models\resnet50v2_best.h5` when it starts. After cloning,
-run `git lfs install` and `git lfs pull` from the repository root to fetch the
-model.
+The backend loads `models\resnet50v2_best.h5` when it starts. The requirements
+select a NumPy version compatible with the active Python version. After
+cloning, run `git lfs install` and `git lfs pull` from the repository root to
+fetch the model.
 
 ### Frontend
 
