@@ -6,6 +6,10 @@ glioma, meningioma, no tumor, and pituitary tumor categories.
 > This project is for educational use only. Its predictions are not a medical
 > diagnosis and must not be used to make treatment decisions.
 
+## Application Screenshot
+
+![IntelliCrux-Net++ home page](screenshots/homepage.png)
+
 ## Requirements
 
 - Node.js and npm
