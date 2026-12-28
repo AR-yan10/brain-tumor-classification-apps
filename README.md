@@ -1,28 +1,60 @@
-# Brain Tumor Classification
+# IntelliCrux-Net++ Brain MRI Classification
 
-A React frontend and FastAPI backend for classifying brain MRI images into
-glioma, meningioma, no tumor, and pituitary tumor categories.
+IntelliCrux-Net++ is an educational web application for classifying brain MRI
+images. It combines a React frontend with a FastAPI backend that runs a
+TensorFlow/Keras model and returns a predicted class with a confidence score.
 
-> This project is for educational use only. Its predictions are not a medical
-> diagnosis and must not be used to make treatment decisions.
+> **Educational use only:** This project is not a medical device and its
+> predictions are not a diagnosis. Do not use it to make treatment decisions.
 
-## Application Screenshot
+## Live frontend
+
+[Open the deployed application](https://brain-tumor-classification-apps-3.onrender.com/)
+
+The live URL serves the frontend. Image predictions require a publicly
+reachable backend API. The frontend currently sends predictions to
+`http://localhost:8000/predict`, so update the frontend API URL and the backend
+CORS allowlist before using predictions from the deployed site.
+
+## Application screenshot
 
 ![IntelliCrux-Net++ home page](screenshots/homepage.png)
 
-## Requirements
+## Features
 
-- Node.js and npm
-- Python 3.10.12 for the configured Render deployment
-- Python 3.14 dependencies are defined, but model loading and inference are
-  not yet validated on Python 3.14
-- Git LFS for downloading the model file from a fresh clone
+- Upload an MRI image for classification.
+- Return one of four classes: glioma, meningioma, no tumor, or pituitary tumor.
+- Display the prediction and model confidence.
+- Keep a searchable prediction history in browser local storage.
+- Export a result summary as a PDF.
+
+## Technology
+
+- **Frontend:** React 19, React Router, Axios, and Create React App.
+- **Backend:** Python, FastAPI, Uvicorn, TensorFlow/Keras, Pillow, and NumPy.
+- **Model:** `backends\src\models\resnet50v2_best.h5`, tracked with Git LFS.
+
+The API converts uploaded images to RGB, resizes them to 244 x 244 pixels, and
+normalizes pixel values before inference.
 
 ## Run locally
 
-### Backend
+### Requirements
 
-From the repository root, install the Python dependencies and start the API:
+- Node.js and npm
+- Python 3.10.12 (the configured deployment version)
+- Git LFS
+
+After cloning, download the model from the repository root:
+
+```powershell
+git lfs install
+git lfs pull
+```
+
+### Start the backend
+
+From the repository root:
 
 ```powershell
 cd backends\src
@@ -32,12 +64,10 @@ python -m pip install -r requirements.txt
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The backend loads `models\resnet50v2_best.h5` when it starts. The requirements
-select a NumPy version compatible with the active Python version. After
-cloning, run `git lfs install` and `git lfs pull` from the repository root to
-fetch the model.
+The interactive API documentation is available at
+[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-### Frontend
+### Start the frontend
 
 In a second terminal, from the repository root:
 
@@ -47,16 +77,30 @@ npm ci
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The frontend sends MRI
-uploads to `http://localhost:8000/predict`.
+Open [http://localhost:3000](http://localhost:3000). The frontend posts images
+to the backend's `/predict` endpoint.
 
-## Project layout
+## API
 
-- `frontend\` - React application
+`POST /predict` accepts an image in the `file` field of a
+`multipart/form-data` request and returns a prediction and confidence:
+
+```json
+{
+  "prediction": "Glioma",
+  "confidence": "92.30%"
+}
+```
+
+## Repository layout
+
+- `frontend\` - React application and static assets
 - `backends\src\` - FastAPI application, dependencies, and model
+- `screenshots\` - project screenshots
 
-## Model and privacy
+## Privacy and limitations
 
-The model is stored with Git LFS because of its size. Uploaded images are sent
-to the configured backend for prediction; do not use real patient data unless
-you have appropriate authorization and safeguards.
+Uploaded images are sent to the configured backend for inference. Prediction
+history is stored in the browser's local storage. Only use data you are
+authorized to process, and do not upload real patient information without
+appropriate safeguards.
